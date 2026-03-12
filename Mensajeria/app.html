@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Mensajería</title>
+<link rel="stylesheet" href="css/styles.css">
+<!-- Librería para PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+<header>
+  <nav class="navbar">
+    <a href="index.html">Inicio</a>
+    <a href="app.html">App</a>
+    <a href="contacto.html">Contacto</a>
+  </nav>
+</header>
+
+<main class="page-wrapper">
+  <div class="sidebar">
+    <h2>🚚 Mensajería Dash 🚚</h2>
+    <button onclick="mostrarSeccion('envios')">Envíos</button>
+    <button onclick="mostrarSeccion('reservas')">Reservas</button>
+  </div>
+
+  <div class="main">
+    <h1>Panel</h1>
+
+    <!-- ENVÍOS -->
+    <section id="envios">
+      <h2>Crear Envío</h2>
+      <input id="remitente" placeholder="Nombre remitente">
+      <input id="recogida" placeholder="Dirección recogida">
+      <input id="entrega" placeholder="Dirección entrega">
+      <button onclick="crearEnvio()">Crear envío</button>
+
+      <h3>Lista de envíos</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Guía</th>
+            <th>Remitente</th>
+            <th>Destino</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="tablaEnvios"></tbody>
+      </table>
+    </section>
+
+    <!-- RESERVAS -->
+    <section id="reservas" style="display:none;">
+      <h2>Nueva reserva</h2>
+      <input id="clienteReserva" placeholder="Cliente">
+      <input id="telefonoReserva" placeholder="Teléfono">
+      <input id="direccionReserva" placeholder="Dirección entrega">
+      <input type="date" id="fechaReserva">
+      <input type="time" id="horaReserva">
+      <button onclick="crearReserva()">Crear reserva</button>
+
+      <h3>Reservas registradas</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Cliente</th>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>PDF</th>
+          </tr>
+        </thead>
+        <tbody id="tablaReservas"></tbody>
+      </table>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>© 2026 Sistema de Mensajería</p>
+</footer>
+
+<script src="js/app.js"></script>
+<script src="js/envios.js"></script>
+<script src="js/reservas.js"></script>
+</body>
+</html>
